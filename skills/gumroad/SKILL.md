@@ -97,6 +97,7 @@ Most responses are wrapped in `{"success": true, ...}` with resource-specific ke
 - `subscribers list` → `.subscribers[]`, `subscribers view` → `.subscriber`
 - `licenses verify` → `.purchase`
 - `offer-codes list` → `.offer_codes[]`
+- `reviews list` → `.product_reviews[]` (each has `.rating`, `.message`, `.created_at`, `.rater_name`, `.purchase_id` and `.response`, which is null until you reply)
 - `upsells list` → `.upsells[]`, `upsells view/create/update` → `.upsell`, `upsells delete` → `.message`
 - `variant-categories list` → `.variant_categories[]`
 - `variants list` → `.variants[]`
@@ -740,6 +741,13 @@ echo "$LICENSE_KEY" | gumroad licenses rotate --product <id> --json --no-input
 ```
 
 **All subcommands require** `--product <id>`. Key comes from stdin.
+
+### reviews — Read product reviews
+
+```sh
+# The reviews shown on a product's public page, newest first (100 per page; --all or --page-key for more)
+gumroad reviews list --product <id> --all --json --no-input
+```
 
 ### offer-codes — Manage discount codes
 

@@ -26,6 +26,7 @@ import (
 	"github.com/antiwork/gumroad-cli/internal/cmd/payouts"
 	"github.com/antiwork/gumroad-cli/internal/cmd/products"
 	"github.com/antiwork/gumroad-cli/internal/cmd/refundpolicy"
+	"github.com/antiwork/gumroad-cli/internal/cmd/reviews"
 	"github.com/antiwork/gumroad-cli/internal/cmd/sales"
 	"github.com/antiwork/gumroad-cli/internal/cmd/skill"
 	"github.com/antiwork/gumroad-cli/internal/cmd/subscribers"
@@ -135,6 +136,7 @@ func NewRootCmd() *cobra.Command {
 	cmd.AddCommand(subscribers.NewSubscribersCmd())
 	cmd.AddCommand(licenses.NewLicensesCmd())
 	cmd.AddCommand(offercodes.NewOfferCodesCmd())
+	cmd.AddCommand(reviews.NewReviewsCmd())
 	cmd.AddCommand(upsells.NewUpsellsCmd())
 	cmd.AddCommand(emails.NewEmailsCmd())
 	cmd.AddCommand(marketing.NewMarketingCmd())
